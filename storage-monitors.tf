@@ -1,20 +1,12 @@
-resource "datadog_monitor" "storage" {
+module "storage" {
+  source   = "./modules/datadog-monitor"
   for_each = var.storage_monitors
 
-  name = each.value.name
-  type = "query alert"
-
-  query   = each.value.query
-  message = each.value.message
-
-  monitor_thresholds {
-    warning  = each.value.warning
-    critical = each.value.critical
-  }
-
-  include_tags        = true
-  require_full_window = false
-  notify_no_data      = false
+  name     = each.value.name
+  query    = each.value.query
+  warning  = each.value.warning
+  critical = each.value.critical
+  message  = each.value.message
 
   tags = [
     "managed_by:terraform",
@@ -22,4 +14,9 @@ resource "datadog_monitor" "storage" {
     "environment:lab",
     "monitor_group:storage"
   ]
+}
+
+moved {
+  from = datadog_monitor.storage["disk_usage"]
+  to   = module.storage["disk_usage"].datadog_monitor.this
 }

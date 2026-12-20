@@ -1,11 +1,13 @@
 
 storage_monitors = {
   disk_usage = {
-    name     = "Terraform Lab - Disk Usage Alert"
-    query    = "avg(last_5m):avg:system.disk.in_use{*} by {host,device} > 0.90"
-    warning  = 0.80
-    critical = 0.90
-    message  = "Disk usage is above the configured threshold. Please investigate."
+       name              = "Terraform Lab - Disk Usage Alert"
+    query             = "avg(last_5m):avg:system.disk.in_use{*} by {host,device} > 0.90"
+    warning           = 0.80
+    critical          = 0.90
+    warning_recovery  = 0.75
+    critical_recovery = 0.85
+    message           = "Disk usage is above the configured threshold. Please investigate."
   }
 
   disk_usage_critical = {

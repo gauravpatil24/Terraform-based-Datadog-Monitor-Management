@@ -11,11 +11,25 @@ variable "query" {
 variable "warning" {
   description = "Warning threshold"
   type        = number
+  default     = null
 }
 
 variable "critical" {
   description = "Critical threshold"
   type        = number
+  default     = null
+}
+
+variable "warning_recovery" {
+  description = "Warning recovery threshold"
+  type        = number
+  default     = null
+}
+
+variable "critical_recovery" {
+  description = "Critical recovery threshold"
+  type        = number
+  default     = null
 }
 
 variable "message" {

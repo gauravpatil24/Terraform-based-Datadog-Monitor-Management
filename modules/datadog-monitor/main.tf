@@ -5,8 +5,10 @@ resource "datadog_monitor" "this" {
   message = var.message
 
   monitor_thresholds {
-    warning  = var.warning
-    critical = var.critical
+    warning           = var.warning
+    critical          = var.critical
+    warning_recovery  = var.warning_recovery
+    critical_recovery = var.critical_recovery
   }
 
   include_tags        = true

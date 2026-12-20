@@ -1,8 +1,11 @@
 resource "datadog_monitor" "this" {
-  name    = var.name
-  type    = "query alert"
-  query   = var.query
-  message = var.message
+  name               = var.name
+  type               = var.monitor_type
+  query              = var.query
+  message            = var.message
+  priority           = var.priority
+  renotify_interval  = var.renotify_interval
+  escalation_message = var.escalation_message
 
   monitor_thresholds {
     warning           = var.warning

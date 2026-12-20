@@ -1,30 +1,3 @@
-resource "datadog_monitor" "cpu_utilization" {
-  name    = "Terraform - CPU Utilization Alert"
-  type    = "query alert"
-  message = <<-EOT
-    CPU utilization has exceeded the configured threshold.
-
-    Please investigate the affected host.
-
-    Created and managed using Terraform.
-  EOT
-
-  query = "avg(last_5m):avg:system.cpu.user{*} by {host} > 75"
-  monitor_thresholds {
-    warning  = 65
-    critical = 75
-  }
-  include_tags        = true
-  require_full_window = false
-  notify_no_data      = false
-
-  tags = [
-    "managed_by:terraform",
-    "project:datadog-monitoring",
-    "environment:lab"
-  ]
-}
-
 
 
 resource "datadog_monitor" "disk_usage_forecast_lab" {
@@ -58,4 +31,24 @@ EOT
     critical          = 99
     critical_recovery = 89
   }
+}
+
+
+resource "datadog_monitor" "manual_cpu_import" {
+  name    = "Manual - CPU Import Practice"
+  type    = "query alert"
+  query   = "avg(last_5m):avg:system.cpu.user{*} by {host} > 80"
+  message = "CPU usage is high on host {{host.name}}: {{value}}% (threshold {{threshold}}%)."
+
+  include_tags        = true
+  require_full_window = true
+  notify_no_data      = false
+  new_group_delay     = 300
+
+  monitor_thresholds {
+    warning  = 70
+    critical = 80
+  }
+
+  tags = []
 }

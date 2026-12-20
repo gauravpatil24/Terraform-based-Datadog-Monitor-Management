@@ -1,7 +1,6 @@
-
 storage_monitors = {
   disk_usage = {
-       name              = "Terraform Lab - Disk Usage Alert"
+    name              = "Terraform Lab - Disk Usage Alert"
     query             = "avg(last_5m):avg:system.disk.in_use{*} by {host,device} > 0.90"
     warning           = 0.80
     critical          = 0.90
@@ -16,5 +15,57 @@ storage_monitors = {
     warning  = 0.90
     critical = 0.95
     message  = "Critical disk usage detected. Immediate investigation is required."
+  }
+}
+
+infrastructure_monitors = {
+  cpu = {
+    name               = "Terraform Lab - CPU Utilization"
+    query              = "avg(last_5m):avg:system.cpu.user{*} by {host} > 75"
+    warning            = 65
+    critical           = 75
+    message            = "CPU utilization is high. Please investigate the affected host."
+    priority           = 2
+    renotify_interval  = 15
+    escalation_message = "CPU utilization remains high. Please investigate."
+  }
+
+  memory = {
+    name               = "Terraform Lab - Memory Utilization"
+    query              = "avg(last_5m):avg:system.mem.pct_usable{*} < 0.15"
+    warning            = 0.20
+    critical           = 0.15
+    message            = "Available memory is low. Please investigate the affected host."
+    priority           = 1
+    renotify_interval  = 10
+    escalation_message = "Critical memory pressure persists. Immediate investigation required."
+  }
+}
+
+environment_storage_monitors = {
+  production = {
+    name               = "Terraform Lab - Production Disk Usage"
+    query              = "avg(last_5m):avg:system.disk.in_use{env:production} by {host,device} > 0.95"
+    warning            = 0.90
+    critical           = 0.95
+    warning_recovery   = 0.85
+    critical_recovery  = 0.90
+    message            = "Production disk usage is critical. Immediate investigation required."
+    priority           = 1
+    renotify_interval  = 10
+    escalation_message = "Production storage alert remains active. Immediate investigation required."
+  }
+
+  development = {
+    name               = "Terraform Lab - Development Disk Usage"
+    query              = "avg(last_5m):avg:system.disk.in_use{env:development} by {host,device} > 0.90"
+    warning            = 0.85
+    critical           = 0.90
+    warning_recovery   = 0.80
+    critical_recovery  = 0.85
+    message            = "Development disk usage is above the configured threshold."
+    priority           = 3
+    renotify_interval  = 30
+    escalation_message = "Development storage alert remains active. Please investigate."
   }
 }

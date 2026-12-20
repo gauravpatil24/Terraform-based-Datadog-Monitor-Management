@@ -2,7 +2,7 @@
 
 A practical Infrastructure as Code (IaC) project demonstrating how to create, manage, consolidate and import Datadog monitors using Terraform.
 
-The project focuses on reusable Terraform modules, monitor consolidation, environment-based monitoring, alert thresholds, notification policies and importing existing Datadog monitors into Terraform state.
+The project focuses on reusable Terraform modules, monitor consolidation, environment-based monitoring, alert thresholds, re-notification and escalation settings, and importing existing Datadog monitors into Terraform state.
 
 ## 1. Project Overview
 
@@ -76,6 +76,11 @@ This project demonstrates how Terraform can address these challenges through reu
 
 ```text
 Terraform-based-Datadog-Monitor-Management/
+│
+├── docs/
+│   ├── architecture.md
+│   ├── monitor-consolidation.md
+│   └── monitor-import.md
 │
 ├── modules/
 │   └── datadog-monitor/
